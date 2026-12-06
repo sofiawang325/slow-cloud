@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+:root {
+  color: #243f49;
+  background: #d9ecee;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid #1d626f; outline-offset: 4px; }
+.landscape {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 50%, #fff4da 0%, transparent 58%),
+    linear-gradient(175deg, #aacbdc, #daedef 54%, #fbebd6);
+}
+.ocean {
+  position: absolute;
+  inset: 43% 0 0;
+  transform: translateY(101%);
+  transition: transform 1000ms cubic-bezier(.24,.66,.32,1);
+  isolation: isolate;
+}
+[data-scene="opening"] .ocean, [data-scene="shore"] .ocean { transform: translateY(0); }
+.reflection {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 700ms 280ms;
+  z-index: 1;
+}
+[data-scene="opening"] .reflection, [data-scene="shore"] .reflection { opacity: 1; }
+
+.intro { gap: 1.55rem; }
+.invitation, .heading { font-family: "Songti SC", "Noto Serif CJK SC", serif; }
+.invitation { font-size: clamp(1.28rem, 4.65vw, 2rem); line-height: 1.8; letter-spacing: .07em; }
+.cloud-trigger { display: grid; justify-items: center; gap: 1.2rem; border-radius: 2rem; padding: .5rem 1.2rem; }
+.cloud-label { font-size: .875rem; letter-spacing: .23em; }
+.cloud { position: relative; display: block; width: 11rem; height: 6rem; filter: drop-shadow(0 12px 21px #7895aa47); }
+.cloud::before, .cloud i {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 47% 25%, #fffefa 14%, #f9f9f5 52%, #e0eaf0 100%);
+}
+.cloud::before { content: ""; inset: 47% 4% 8%; border-radius: 3rem; }
+.cloud i:nth-child(1) { inset: 31% 57% 12% 5%; }
+.cloud i:nth-child(2) { inset: 4% 27% 14% 24%; }
+.cloud i:nth-child(3) { inset: 28% 7% 9% 54%; }
+[data-scene="opening"] .cloud { animation: dissolve 950ms ease both; }
+[data-scene="opening"] .cloud i { animation: scatter 950ms ease both; }
+.cloud i:first-child { --drift: -3rem; }
+.cloud i:last-child { --drift: 3rem; }
+[data-scene="opening"] .invitation, [data-scene="opening"] .cloud-label { animation: fade 450ms ease both; }
+@keyframes dissolve {
+  32% { transform: scale(.79); }
+  100% { transform: translateY(2rem) scaleX(1.45) scaleY(.25); filter: blur(12px); opacity: 0; }
+}
+@keyframes scatter { to { transform: translateX(var(--drift, 0)); } }
+@keyframes fade { to { opacity: 0; } }
+@keyframes arrive { from { opacity: 0; transform: translateY(10px); } }
+
+.shore { padding-top: max(2rem, env(safe-area-inset-top)); animation: arrive 240ms ease both; }
+.paper { background: #fffdf4ed; border: 1px solid #fffef6; box-shadow: 0 8px 24px #2e627518; }
+textarea.paper { display: block; }
+textarea::placeholder { color: #526970; }
+.example, .closing { color: #405b64; }
+.quiet { min-height: 44px; font-size: .875rem; text-decoration: underline; text-underline-offset: .27rem; }
+.pill { min-height: 44px; border-radius: 999px; padding: .45rem .9rem; font-size: .9rem; background: #f4faf7; border: 1px solid #507984; }
+.pill[aria-pressed="true"] { color: #fff; background: #2d5863; }
+.angle { background: #e7eeea; }
+.heading { font-size: 1.35rem; }
+.closing { border-color: #c9d9d8; }
+@media (min-width: 640px) { .shore { padding-top: 9vh; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
+}
+
+/* A level horizon and compressed ripples give the water a clear vanishing point. */
+.ocean {
+  background:
+    radial-gradient(ellipse 70% 17% at 48% 0%, #dae5d8af, transparent 88%),
+    linear-gradient(#8aaeb7 0%, #6c9ba9 22%, #437e91 67%, #336b80 100%);
+  border-top: 1px solid #698e9d;
+  box-shadow: 0 -3px 14px #f8ead499;
+}
+.ocean::before, .ocean::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.ocean::before {
+  inset: -12% -100% -30%;
+  background:
+    repeating-radial-gradient(ellipse 48% 26% at 44% -10%, transparent 0 9px, #dbf2ef26 10px, #bfdcde33 11px, #2b607129 13px, transparent 15px 23px),
+    repeating-radial-gradient(ellipse 46% 37% at 61% -26%, transparent 0 17px, #eeeece29 18px, transparent 20px 31px);
+  transform: perspective(230px) rotateX(38deg);
+  transform-origin: center 13%;
+  mask-image: linear-gradient(#0002 7%, #000b 17%, #000 36%, #000 65%, #0005);
+}
+.ocean::after {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 2px, #eff4df39 3px, transparent 4px 6px),
+    linear-gradient(#c9e0d240, transparent 38%);
+  mask-image: linear-gradient(#000 0%, #0009 9%, transparent 33%);
+}
+.reflection {
+  background:
+    repeating-linear-gradient(179deg, #fff6d833 0 1px, transparent 2px 5px, #ffe6af68 6px, transparent 8px 12px),
+    radial-gradient(ellipse at 50% 0%, #fff2c8de, #f6e2bb38 54%, transparent 76%);
+  mask-image: radial-gradient(ellipse 43% 56% at 50% 0%, #000 3%, #0008 29%, #0003 61%, transparent 97%);
+}
+
+.pill {
+  background:
+    radial-gradient(ellipse at 18% 0%, #ffffffda, transparent 54%),
+    linear-gradient(165deg, #f5fffc9c, #bfeced50 48%, #e4f9f5a8);
+  border-color: #ebfffdba;
+  backdrop-filter: blur(12px) saturate(1.35);
+  -webkit-backdrop-filter: blur(12px) saturate(1.35);
+  box-shadow: inset 0 1px 2px #fffe, inset 0 -2px 6px #f3fffbbb, 0 4px 12px #204f6242;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.pill[aria-pressed="true"] {
+  background:
+    radial-gradient(ellipse at 16% 0%, #b4efeb73, transparent 66%),
+    linear-gradient(165deg, #3d7280e8, #244f5fed);
+}
+@media (hover: hover) {
+  .pill:not(:disabled):hover { transform: translateY(-1px); }
+}
+.pill:not(:disabled):active { transform: scale(.97); }
